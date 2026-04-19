@@ -1,0 +1,156 @@
+📘 Maven – Complete Notes
+🔹 What is Maven?
+Apache Maven is a build automation and dependency management tool mainly used for Java projects.
+
+It helps to:
+
+Build the project
+Compile source code
+Run tests
+Package the application (JAR/WAR)
+Manage dependencies automatically
+Deploy applications
+🔹 Key Concept
+Maven uses a centralized approach where all required libraries (dependencies) are downloaded from a repository and managed automatically.
+
+🔹 Maven Architecture (Diagram)
+                +----------------------+
+                |   Maven Central Repo |
+                | (Dependencies Store) |
+                +----------+-----------+
+                           |
+                           | Download dependencies
+                           v
++----------------+   +---------------------+   +------------------+
+|  pom.xml       |-->|   Maven Build Tool  |-->|   Java Project   |
+| (Project Config)|   | (mvn commands)     |   |  Source Code     |
++----------------+   +---------------------+   +--------+---------+
+                                                          |
+                                                          v
+                                                  +---------------+
+                                                  |   Build Output |
+                                                  | (JAR / WAR)    |
+                                                  +---------------+
+🔹 What is
+pom.xml?
+POM = Project Object Model
+
+This is the heart of Maven where we define:
+
+Project details (name, version)
+Dependencies (MySQL, JDBC, AWS SDK, etc.)
+Plugins
+Build configuration
+Example dependencies:
+
+MySQL
+JDBC
+AWS CLI
+🔹 Maven Repository Types
+Central Repository
+Default repository (online)
+Downloads dependencies from internet
+Local Repository
+Stored in system:
+~/.m2/repository
+
+Once downloaded, reused (no internet needed again)
+
+Remote Repository
+Private company repository (Nexus, Artifactory, S3, etc.)
+🔹 Dependency Flow
+First Build:
+Maven → Central Repo → Download → Store in Local (.m2)
+
+Next Build:
+Maven → Local Repo → Use directly (No download)
+🔹 Maven Lifecycle / Phases
+Main build flow:
+
+Clean → Compile → Test → Package → Install → Deploy
+Important Commands:
+1. Clean
+mvn clean
+Deletes previous build files (target folder)
+2. Compile
+mvn compile
+Converts Java code → .class files
+3. Test
+mvn test
+Runs test cases (JUnit, etc.)
+4. Package
+mvn package
+Creates final artifact:
+JAR (Java Archive)
+WAR (Web Archive)
+5. Install
+mvn install
+Stores build in local repository (.m2)
+6. Deploy
+mvn deploy
+Uploads artifact to remote repository
+🔹 Build Lifecycle Diagram
++--------+     +---------+     +------+     +---------+     +---------+
+| Clean  | --> | Compile | --> | Test | --> | Package | --> | Install |
++--------+     +---------+     +------+     +---------+     +---------+
+                                                           |
+                                                           v
+                                                     +-----------+
+                                                     |  Deploy   |
+                                                     +-----------+
+🔹 Offline Dependency Management
+If no internet:
+
+Use internal repository server (Nexus/Artifactory)
+Or store dependencies in:
+Private server
+AWS S3 bucket
+🔹 Comparison with Other Tools
+Technology
+
+Tool
+
+Repository
+
+Python
+
+pip
+
+PyPI
+
+Node.js
+
+npm
+
+NPM Repo
+
+Java
+
+Maven
+
+Maven Central
+
+🔹 Advantages of Maven
+Automatic dependency management
+Standard project structure
+Easy build and deployment
+Reusability (local repo caching)
+Integration with tools like Jenkins
+🔹 Real-Time Use Case
+Developer writes Java code
+Defines dependencies in pom.xml
+Runs:
+mvn clean install
+
+Maven:
+Downloads dependencies
+Compiles code
+Runs tests
+Creates JAR/WAR
+Stores in .m2
+🔹 Final Summary
+Maven simplifies Java project build process
+pom.xml is the core configuration file
+Uses central + local repositories
+Follows standard lifecycle phases
+Reduces manual work and errors
